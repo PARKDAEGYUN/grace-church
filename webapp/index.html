@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은혜교회 | The Grace Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__badge">부천은혜교회</span>
+      <h1>말씀으로 세워지고<br />은혜로 하나 되는 공동체</h1>
+      <p>예배 · 양육 · 교제 · 선교로 하나님 나라를 세워 갑니다. 환영합니다.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="main-grid">
+      <article class="panel">
+        <div class="panel__head">
+          <h2>금주의 성경</h2>
+          <a href="/pages/board.html?board=bible-write">더보기</a>
+        </div>
+        <div class="bible-box">
+          <strong>창세기 11장 — 바벨</strong>
+          온 땅의 언어가 하나요 말이 하나였더라. 이에 그들이 동방으로 옮기다가 시날 평지를 만나 거기서 거류하며… 여호와께서 거기서 그들을 온 지면에 흩으셨더라.
+          <br /><br />
+          <em style="color:#6b7280;font-size:0.85rem;">※ 데모용 요약 본문입니다.</em>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__head">
+          <h2>방송</h2>
+          <a href="/pages/board.html?board=sermon">더보기</a>
+        </div>
+        <div class="panel__tabs" id="mediaTabs">
+          <button type="button" class="is-active" data-tab="sermon">설교방송</button>
+          <button type="button" data-tab="event">행사/집회</button>
+        </div>
+        <div class="panel__body" id="mediaList"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__head">
+          <h2>커뮤니티</h2>
+          <a href="/pages/board.html?board=news">더보기</a>
+        </div>
+        <div class="panel__tabs" id="commTabs">
+          <button type="button" class="is-active" data-tab="news">교회소식</button>
+          <button type="button" data-tab="share">나눔게시판</button>
+        </div>
+        <div class="panel__body" id="commList"></div>
+      </article>
+    </div>
+
+    <div class="quick">
+      <a href="/pages/nurture.html">
+        <div class="quick__icon">G5</div>
+        <strong>양육/훈련</strong>
+        <span>G5 양육시스템</span>
+      </a>
+      <a href="/pages/org.html">
+        <div class="quick__icon">기관</div>
+        <strong>기관소개</strong>
+        <span>조직 · 전도회 · 찬양</span>
+      </a>
+      <a href="/pages/edu.html">
+        <div class="quick__icon">교육</div>
+        <strong>교육</strong>
+        <span>유치 · 초등 · 청년</span>
+      </a>
+      <a href="/pages/intro-worship.html">
+        <div class="quick__icon">예배</div>
+        <strong>예배안내</strong>
+        <span>시간 · 장소 안내</span>
+      </a>
+    </div>
+
+    <div class="section-title">
+      <h2>교회갤러리</h2>
+      <a href="/pages/gallery.html?cat=church">더보기 →</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card"><div class="gallery-card__img">Photo</div><p>40주년 기념 감사예배</p></div>
+      <div class="gallery-card"><div class="gallery-card__img">Photo</div><p>케이트 커팅식</p></div>
+      <div class="gallery-card"><div class="gallery-card__img">Photo</div><p>감사패 증정식</p></div>
+      <div class="gallery-card"><div class="gallery-card__img">Photo</div><p>창립기념예배</p></div>
+    </div>
+
+    <div class="section-title">
+      <h2>교육부서</h2>
+      <a href="/pages/gallery.html?cat=edu">더보기 →</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card"><div class="gallery-card__img" style="background:linear-gradient(135deg,#6ea8d1,#2e6b9e)">Edu</div><p>주일학교 봄소풍</p></div>
+      <div class="gallery-card"><div class="gallery-card__img" style="background:linear-gradient(135deg,#7aa3c7,#1a3a5c)">Edu</div><p>여름성경학교</p></div>
+      <div class="gallery-card"><div class="gallery-card__img" style="background:linear-gradient(135deg,#5b8bb5,#0f2740)">Edu</div><p>청년부 모임</p></div>
+      <div class="gallery-card"><div class="gallery-card__img" style="background:linear-gradient(135deg,#89b0d1,#1a3a5c)">Edu</div><p>중고등부 예배</p></div>
+    </div>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    GraceSite.mountShell(null);
+
+    function fillList(el, boardKey) {
+      const board = GraceSite.getBoard(boardKey);
+      el.innerHTML = board.posts.slice(0, 5).map(p => `
+        <div class="list-item" onclick="location.href='/pages/board.html?board=${boardKey}&id=${p.id}'">
+          <span>${p.title}</span>
+          <span class="date">${p.date.slice(5).replace('-', '/')}</span>
+        </div>
+      `).join('');
+    }
+
+    function bindTabs(tabRoot, listEl, defaultKey) {
+      fillList(listEl, defaultKey);
+      tabRoot.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabRoot.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          fillList(listEl, btn.dataset.tab);
+        });
+      });
+    }
+
+    bindTabs(document.getElementById('mediaTabs'), document.getElementById('mediaList'), 'sermon');
+    bindTabs(document.getElementById('commTabs'), document.getElementById('commList'), 'news');
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: grace-church
+  profiles:
+    active: local
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 120MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  address: 0.0.0.0
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        name: GRACESESSION
+        http-only: true
+
+app:
+  upload:
+    dir: ./uploads
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:mariadb://localhost:3308/gracechurch?characterEncoding=UTF-8&serverTimezone=Asia/Seoul
+    username: grace
+    password: grace
+    driver-class-name: org.mariadb.jdbc.Driver
+  web:
+    resources:
+      # 로컬 bootRun 시 src 폴더를 직접 서빙 (재시작 없이 정적 파일 반영)
+      static-locations: file:./src/main/resources/static/,classpath:/static/
+      cache:
+        period: 0
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/gracechurch?characterEncoding=UTF-8&serverTimezone=Asia/Seoul
+    username: grace
+    password: grace
+    driver-class-name: org.mariadb.jdbc.Driver
+  web:
+    resources:
+      static-locations: file:/app/static/,classpath:/static/
+      cache:
+        period: 0
+
+app:
+  upload:
+    dir: /app/uploads

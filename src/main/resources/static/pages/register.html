@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 회원가입</div>
+      <h1>회원가입</h1>
+      <p>은혜교회 홈페이지 회원이 되어 주세요.</p>
+    </div>
+  </section>
+  <main class="wrap">
+    <div class="login-box">
+      <h2 style="text-align:center;color:#1a3a5c;margin-bottom:8px;">회원가입</h2>
+      <label for="username">아이디 (4자 이상)</label>
+      <input id="username" type="text" />
+      <label for="displayName">이름/닉네임</label>
+      <input id="displayName" type="text" />
+      <label for="password">비밀번호 (4자 이상)</label>
+      <input id="password" type="password" />
+      <label for="password2">비밀번호 확인</label>
+      <input id="password2" type="password" />
+      <button type="button" class="btn" id="registerBtn">가입하기</button>
+      <p class="notice"><a href="/pages/login.html">이미 회원이신가요? 로그인</a></p>
+      <p id="msg" class="notice" style="color:#b91c1c;"></p>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    GraceSite.mountShell(null);
+    document.getElementById('registerBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      const password = document.getElementById('password').value;
+      if (password !== document.getElementById('password2').value) {
+        msg.textContent = '비밀번호가 일치하지 않습니다.';
+        return;
+      }
+      try {
+        await GraceSite.api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            displayName: document.getElementById('displayName').value.trim(),
+            password,
+          }),
+        });
+        alert('가입되었습니다. 로그인해 주세요.');
+        location.href = '/pages/login.html';
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

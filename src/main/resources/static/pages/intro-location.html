@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오시는 길 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 교회소개 > 오시는 길</div>
+      <h1>오시는 길</h1>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2>오시는 길</h2>
+      <p class="lead">경기도 부천시 길주로391번길 56</p>
+<p>TEL : 032-683-9035 · FAX : 032-671-9035</p>
+<div class="map-box">오시는 길 지도 영역 (데모)</div>
+<p style="margin-top:14px;">대중교통 및 자가용 이용 시 교회 안내 데스크에 문의해 주세요.</p>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/page-content.js"></script>
+  <script>
+    GraceSite.mountShell('intro').then(() => {
+      document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav('intro', location.pathname);
+      GracePageContent.loadPageContent();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게시판 | 은혜교회</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb" id="crumb">홈</div>
+      <h1 id="pageTitle">게시판</h1>
+      <p>교회 소식과 자료를 확인하세요.</p>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2 id="boardTitle">게시판</h2>
+      <div class="board-tools">
+        <select id="searchType"><option>제목</option><option>내용</option><option>작성자</option></select>
+        <input id="searchInput" type="search" placeholder="검색어를 입력하세요" />
+        <button type="button" class="btn" id="searchBtn">검색</button>
+        <button type="button" class="btn btn--ghost" id="writeBtn">글쓰기</button>
+      </div>
+      <div id="boardView"></div>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const boardKey = params.get('board') || 'news';
+    const postId = params.get('id');
+    const board = GraceSite.getBoard(boardKey);
+
+    GraceSite.mountShell(board.menuId);
+    document.getElementById('pageTitle').textContent = board.title;
+    document.getElementById('boardTitle').textContent = board.title;
+    document.getElementById('crumb').textContent = `홈 > ${board.parent} > ${board.title}`;
+    document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav(board.menuId, location.pathname + location.search);
+    document.title = `${board.title} | 은혜교회`;
+
+    const view = document.getElementById('boardView');
+
+    function renderList(posts) {
+      view.innerHTML = `
+        <table class="board-table">
+          <thead>
+            <tr><th style="width:70px">번호</th><th>제목</th><th style="width:100px">글쓴이</th><th style="width:110px">날짜</th><th style="width:70px">조회</th></tr>
+          </thead>
+          <tbody>
+            ${posts.map((p, i) => `
+              <tr onclick="location.href='/pages/board.html?board=${boardKey}&id=${p.id}'">
+                <td>${posts.length - i}</td>
+                <td class="title">${p.title}</td>
+                <td>${p.author}</td>
+                <td>${p.date}</td>
+                <td>${p.views}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="pager"><button class="is-active">1</button></div>
+      `;
+    }
+
+    function renderDetail(post) {
+      view.innerHTML = `
+        <div style="border-bottom:1px solid #e5e1d8;padding-bottom:14px;margin-bottom:18px;">
+          <h3 style="font-size:1.2rem;margin-bottom:10px;">${post.title}</h3>
+          <div style="color:#6b7280;font-size:0.88rem;">${post.author} · ${post.date} · 조회 ${post.views}</div>
+        </div>
+        <p style="line-height:1.8;min-height:160px;">
+          ${post.title}에 대한 본문입니다.<br><br>
+          본 사이트는 원본(thegracechurch.co.kr)의 메뉴·기능을 참고한 데모입니다.
+          실제 설교/공지 원문은 포함하지 않았습니다.
+        </p>
+        <div style="margin-top:24px;">
+          <button type="button" class="btn btn--ghost" onclick="location.href='/pages/board.html?board=${boardKey}'">목록</button>
+        </div>
+      `;
+    }
+
+    if (postId) {
+      const post = board.posts.find(p => String(p.id) === String(postId)) || board.posts[0];
+      renderDetail(post);
+    } else {
+      renderList(board.posts);
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const q = document.getElementById('searchInput').value.trim();
+      const filtered = !q ? board.posts : board.posts.filter(p => p.title.includes(q) || p.author.includes(q));
+      renderList(filtered);
+    });
+
+    document.getElementById('writeBtn').addEventListener('click', () => {
+      alert('데모 모드입니다. 로그인 후 글쓰기가 가능하도록 구성할 수 있습니다.');
+      location.href = '/pages/login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영아유치부 | 은혜교회</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 영아유치부</div>
+      <h1>영아유치부</h1>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2>영아유치부</h2>
+      <p class="lead">영아·유치부 아이들이 예배와 이야기를 통해 하나님을 만나도록 돕습니다.</p><p>본 페이지는 원본 사이트 메뉴 구성을 참고한 데모 콘텐츠입니다.</p>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    GraceSite.mountShell('edu');
+    document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav('edu', location.pathname);
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>갤러리 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 포토갤러리</div>
+      <h1 id="pageTitle">교회갤러리</h1>
+      <p>교회의 소중한 순간을 나눕니다.</p>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+        <h2 id="boardTitle" style="margin:0;border:none;padding:0;">교회갤러리</h2>
+        <button type="button" class="btn" id="writeBtn">사진 등록</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid" style="padding-bottom:0;"></div>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    const cat = new URLSearchParams(location.search).get('cat') || 'church';
+    const board = GraceSite.galleryBoard(cat);
+    const meta = GraceSite.getBoardMeta(board);
+
+    async function boot() {
+      await GraceSite.mountShell('gallery');
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('boardTitle').textContent = meta.title;
+      document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav('gallery');
+      document.getElementById('writeBtn').addEventListener('click', () => {
+        if (!GraceSite.currentUser) {
+          alert('로그인이 필요합니다.');
+          location.href = '/pages/login.html';
+          return;
+        }
+        location.href = `/pages/write.html?board=${board}`;
+      });
+      const data = await GraceSite.api(`/api/boards/${board}/posts?page=0&size=40`);
+      const grid = document.getElementById('galleryGrid');
+      if (!data.posts.length) {
+        grid.innerHTML = '<p style="color:#6b7280;grid-column:1/-1;">등록된 사진이 없습니다. 로그인 후 등록해 보세요.</p>';
+        return;
+      }
+      grid.innerHTML = data.posts.map(p => {
+        const isVideo = p.thumbnailUrl && /\.(mp4|webm|mov)(\?|$)/i.test(p.thumbnailUrl);
+        const media = isVideo
+          ? `<div class="gallery-card__img">
+               <video src="${p.thumbnailUrl}#t=0.1" muted playsinline preload="metadata"></video>
+               <div class="gallery-card__play"><span>▶</span></div>
+             </div>`
+          : `<div class="gallery-card__img" style="${p.thumbnailUrl ? `background:url('${p.thumbnailUrl}') center/cover;` : ''}">${p.thumbnailUrl ? '' : 'Photo'}</div>`;
+        return `
+        <a class="gallery-card" href="/pages/board.html?board=${board}&id=${p.id}" style="color:inherit;">
+          ${media}
+          <p>${p.title}</p>
+        </a>`;
+      }).join('');
+    }
+    boot().catch(err => alert(err.message));
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게시판 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb" id="crumb">홈</div>
+      <h1 id="pageTitle">게시판</h1>
+      <p>교회 소식과 자료를 확인하세요.</p>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2 id="boardTitle">게시판</h2>
+      <div class="board-tools" id="tools">
+        <input id="searchInput" type="search" placeholder="제목 검색" />
+        <button type="button" class="btn" id="searchBtn">검색</button>
+        <button type="button" class="btn btn--ghost" id="writeBtn">글쓰기</button>
+      </div>
+      <div id="boardView"></div>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const boardKey = params.get('board') || 'news';
+    const postId = params.get('id');
+    const meta = GraceSite.getBoardMeta(boardKey);
+    const view = document.getElementById('boardView');
+    let page = 0;
+
+    async function boot() {
+      await GraceSite.mountShell(meta.menuId);
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('boardTitle').textContent = meta.title;
+      document.getElementById('crumb').textContent = `홈 > ${meta.parent} > ${meta.title}`;
+      document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav(meta.menuId);
+      document.title = `${meta.title} | 은혜교회`;
+      if (postId) await showDetail(postId);
+      else await showList();
+    }
+
+    async function showList(q = '') {
+      document.getElementById('tools').style.display = 'flex';
+      const data = await GraceSite.api(`/api/boards/${boardKey}/posts?page=${page}&size=20&q=${encodeURIComponent(q)}`);
+      if (!data.posts.length) {
+        view.innerHTML = '<div class="empty-state" style="padding:40px;text-align:center;color:#6b7280;">등록된 글이 없습니다. 로그인 후 글을 작성해 보세요.</div>';
+        return;
+      }
+      view.innerHTML = `
+        <table class="board-table">
+          <thead><tr><th style="width:70px">번호</th><th>제목</th><th style="width:100px">글쓴이</th><th style="width:110px">날짜</th><th style="width:70px">조회</th></tr></thead>
+          <tbody>
+            ${data.posts.map((p, i) => `
+              <tr onclick="location.href='/pages/board.html?board=${boardKey}&id=${p.id}'">
+                <td>${data.totalElements - (page * 20) - i}</td>
+                <td class="title">${p.title}${p.thumbnailUrl ? (/\.(mp4|webm|mov)(\?|$)/i.test(p.thumbnailUrl) ? ' 🎬' : ' 🖼') : ''}</td>
+                <td>${p.authorName}</td>
+                <td>${GraceSite.formatDate(p.createdAt)}</td>
+                <td>${p.viewCount}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    async function showDetail(id) {
+      document.getElementById('tools').style.display = 'none';
+      const post = await GraceSite.api(`/api/boards/${boardKey}/posts/${id}`);
+      const canEdit = GraceSite.currentUser && (GraceSite.currentUser.id === post.authorId || GraceSite.currentUser.role === 'ADMIN');
+      const media = (post.imageUrls || []).map(u => {
+        const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(u);
+        return isVideo
+          ? `<video src="${u}" controls playsinline style="max-width:100%;margin:8px 0;border-radius:8px;border:1px solid #e5e1d8;background:#0f172a;"></video>`
+          : `<img src="${u}" alt="" style="max-width:100%;margin:8px 0;border-radius:8px;border:1px solid #e5e1d8;" />`;
+      }).join('');
+      view.innerHTML = `
+        <div style="border-bottom:1px solid #e5e1d8;padding-bottom:14px;margin-bottom:18px;">
+          <h3 style="font-size:1.2rem;margin-bottom:10px;">${post.title}</h3>
+          <div style="color:#6b7280;font-size:0.88rem;">${post.authorName} · ${GraceSite.formatDate(post.createdAt)} · 조회 ${post.viewCount}</div>
+        </div>
+        <div style="line-height:1.8;white-space:pre-wrap;min-height:120px;">${post.content}</div>
+        <div>${media}</div>
+        <div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--ghost" onclick="location.href='/pages/board.html?board=${boardKey}'">목록</button>
+          ${canEdit ? `<button type="button" class="btn" onclick="location.href='/pages/write.html?board=${boardKey}&id=${post.id}'">수정</button>
+            <button type="button" class="btn btn--ghost" id="deleteBtn">삭제</button>` : ''}
+        </div>`;
+      document.getElementById('deleteBtn')?.addEventListener('click', async () => {
+        if (!confirm('삭제하시겠습니까?')) return;
+        await GraceSite.api(`/api/boards/${boardKey}/posts/${id}`, { method: 'DELETE' });
+        location.href = `/pages/board.html?board=${boardKey}`;
+      });
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => showList(document.getElementById('searchInput').value.trim()));
+    document.getElementById('writeBtn').addEventListener('click', () => {
+      if (!GraceSite.currentUser) {
+        alert('로그인이 필요합니다.');
+        location.href = '/pages/login.html';
+        return;
+      }
+      location.href = `/pages/write.html?board=${boardKey}`;
+    });
+
+    boot().catch(err => {
+      view.innerHTML = `<p style="color:#b91c1c;">${err.message}</p>`;
+    });
+  </script>
+</body>
+</html>

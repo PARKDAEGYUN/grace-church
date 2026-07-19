@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>갤러리 | 은혜교회</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 포토갤러리</div>
+      <h1 id="pageTitle">교회갤러리</h1>
+      <p>교회의 소중한 순간을 나눕니다.</p>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2 id="boardTitle">교회갤러리</h2>
+      <div class="gallery-grid" id="galleryGrid" style="padding-bottom:0;"></div>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    const cats = {
+      church: { title: '교회갤러리', items: ['40주년 기념 감사예배', '케이트 커팅식', '감사패 증정식', '창립기념예배', '성탄축하예배', '신년예배'] },
+      pastor: { title: '목회자갤러리', items: ['담임목사 취임', '교역자 수련회', '심방 사역', '목회자 세미나'] },
+      edu: { title: '교육갤러리', items: ['주일학교 봄소풍', '여름성경학교', '중고등부 수련회', '청년부 모임'] },
+      new: { title: '새가족갤러리', items: ['새가족 환영식', '새가족반 수료', '새가족 교제'] },
+    };
+    const cat = new URLSearchParams(location.search).get('cat') || 'church';
+    const data = cats[cat] || cats.church;
+    GraceSite.mountShell('gallery');
+    document.getElementById('pageTitle').textContent = data.title;
+    document.getElementById('boardTitle').textContent = data.title;
+    document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav('gallery', location.pathname + location.search);
+    document.getElementById('galleryGrid').innerHTML = data.items.map((t, i) => `
+      <div class="gallery-card">
+        <div class="gallery-card__img">Photo ${i + 1}</div>
+        <p>${t}</p>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

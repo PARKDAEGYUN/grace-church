@@ -1,0 +1,46 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100" fill="none" role="img" aria-label="대한예수교장로회 은혜교회">
+  <defs>
+    <linearGradient id="gcWall" x1="20" y1="30" x2="84" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#245a8a"/>
+      <stop offset="55%" stop-color="#163a5c"/>
+      <stop offset="100%" stop-color="#0c2238"/>
+    </linearGradient>
+    <linearGradient id="gcGold" x1="32" y1="2" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff1b0"/>
+      <stop offset="45%" stop-color="#e8c547"/>
+      <stop offset="100%" stop-color="#a67c12"/>
+    </linearGradient>
+    <filter id="gcSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f2740" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Church mark — height aligned with wordmark -->
+  <g filter="url(#gcSoft)">
+    <path d="M50 26 L84 52 V92 H16 V52 Z" fill="url(#gcGold)"/>
+    <path d="M50 30 L79.5 53.5 V88.5 H20.5 V53.5 Z" fill="url(#gcWall)"/>
+  </g>
+
+  <!-- Cross -->
+  <g>
+    <rect x="44.5" y="4" width="11" height="28" rx="1.8" fill="url(#gcGold)"/>
+    <rect x="35.5" y="9.5" width="29" height="10" rx="1.8" fill="url(#gcGold)"/>
+    <rect x="47" y="6" width="6" height="22" rx="1.1" fill="#fff8dc" opacity="0.45"/>
+  </g>
+
+  <!-- GRACE / CHURCH -->
+  <g font-family="Arial Narrow, Arial, Helvetica, sans-serif" font-weight="800" text-anchor="middle">
+    <text x="50" y="62" font-size="13" letter-spacing="0.14em"
+          fill="#ffffff" stroke="#0a1c2e" stroke-width="0.5" paint-order="stroke fill">GRACE</text>
+    <text x="50" y="76" font-size="11.5" letter-spacing="0.1em"
+          fill="#ffffff" stroke="#0a1c2e" stroke-width="0.5" paint-order="stroke fill">CHURCH</text>
+  </g>
+
+  <!-- Korean wordmark: larger, balanced, no gold rule -->
+  <g fill="#1a3a5c" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif" text-anchor="start">
+    <text x="108" y="40" font-size="22" font-weight="700"
+          textLength="178" lengthAdjust="spacing">대한예수교장로회</text>
+    <text x="108" y="80" font-size="40" font-weight="800"
+          textLength="178" lengthAdjust="spacing">은혜교회</text>
+  </g>
+</svg>

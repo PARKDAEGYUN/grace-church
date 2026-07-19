@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>페이지 수정 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+  <style>
+    .edit-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(26,58,92,0.06);
+    }
+    .edit-box label { display: block; font-weight: 700; margin: 14px 0 8px; }
+    .edit-box input, .edit-box textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font: inherit;
+    }
+    .edit-box textarea { min-height: 360px; line-height: 1.55; }
+    .edit-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > <a href="/pages/admin-pages.html" style="color:inherit;">콘텐츠 관리</a> > 수정</div>
+      <h1 id="heroTitle">페이지 수정</h1>
+    </div>
+  </section>
+  <main class="wrap" style="padding:28px 16px 48px;max-width:900px;">
+    <div class="edit-box">
+      <div style="color:var(--muted);font-size:0.9rem;">slug: <strong id="slugLabel">-</strong></div>
+      <label for="titleInput">제목</label>
+      <input id="titleInput" maxlength="200" />
+      <label for="bodyInput">본문 (HTML 가능)</label>
+      <textarea id="bodyInput" placeholder="<h2>제목</h2><p>내용...</p>"></textarea>
+      <p class="hint">기본 태그를 사용할 수 있습니다. 예: h2, p, strong, br, ul, li, a</p>
+      <div class="edit-actions">
+        <button type="button" class="btn" id="saveBtn">저장</button>
+        <a class="btn" href="/pages/admin-pages.html" style="background:#fff;color:var(--navy);border:1px solid var(--line);">목록</a>
+        <a class="btn" id="viewLink" href="#" style="background:#fff;color:var(--navy);border:1px solid var(--line);">페이지 보기</a>
+      </div>
+      <p id="msg" style="margin-top:12px;color:#15803d;display:none;">저장되었습니다.</p>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('slug');
+
+    (async () => {
+      await GraceSite.mountShell(null);
+      await GraceSite.refreshUser();
+      if (!GraceSite.currentUser || GraceSite.currentUser.role !== 'ADMIN') {
+        alert('관리자만 접근할 수 있습니다.');
+        location.href = '/pages/login.html';
+        return;
+      }
+      if (!slug) {
+        alert('수정할 페이지가 지정되지 않았습니다.');
+        location.href = '/pages/admin-pages.html';
+        return;
+      }
+
+      document.getElementById('slugLabel').textContent = slug;
+      document.getElementById('viewLink').href = `/pages/${slug}.html`;
+
+      try {
+        const data = await GraceSite.api(`/api/pages/${encodeURIComponent(slug)}`);
+        document.getElementById('titleInput').value = data.title || '';
+        document.getElementById('bodyInput').value = data.bodyHtml || '';
+        document.getElementById('heroTitle').textContent = `${data.title || slug} 수정`;
+      } catch (err) {
+        alert(err.message || '페이지를 불러오지 못했습니다.');
+        location.href = '/pages/admin-pages.html';
+        return;
+      }
+
+      document.getElementById('saveBtn').addEventListener('click', async () => {
+        const title = document.getElementById('titleInput').value.trim();
+        const bodyHtml = document.getElementById('bodyInput').value;
+        if (!title || !bodyHtml.trim()) {
+          alert('제목과 내용을 입력하세요.');
+          return;
+        }
+        try {
+          await GraceSite.api(`/api/pages/${encodeURIComponent(slug)}`, {
+            method: 'PUT',
+            body: JSON.stringify({ title, bodyHtml }),
+          });
+          const msg = document.getElementById('msg');
+          msg.style.display = 'block';
+          setTimeout(() => { msg.style.display = 'none'; }, 2000);
+        } catch (err) {
+          alert(err.message || '저장에 실패했습니다.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

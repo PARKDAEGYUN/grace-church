@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은혜교회 | The Grace Church</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <style>
+    .main-grid .panel__head {
+      background: #1a3a5c !important;
+      border-bottom: none !important;
+    }
+    .main-grid .panel__head h2,
+    .main-grid .panel__head a.panel-more {
+      color: #e8c547 !important;
+      -webkit-text-fill-color: #e8c547 !important;
+      font-weight: 800 !important;
+      opacity: 1 !important;
+    }
+    .main-grid .panel__head a.panel-more {
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .main-grid .panel__head a.panel-more:hover {
+      color: #ffe08a !important;
+      -webkit-text-fill-color: #ffe08a !important;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <section class="hero" id="hero">
+    <div class="hero__slides" aria-hidden="true">
+      <div class="hero__slide is-active" style="--bg:url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero__slide" style="--bg:url('https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1920&q=80')"></div>
+      <div class="hero__slide" style="--bg:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=80')"></div>
+    </div>
+    <div class="hero__rays" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <canvas class="hero__particles" id="heroParticles" aria-hidden="true"></canvas>
+    <div class="hero__veil"></div>
+    <div class="wrap hero__content">
+      <p class="hero__brand">은혜교회</p>
+      <h1>말씀으로 세워지고<br />은혜로 하나 되는 공동체</h1>
+      <p class="hero__lead">예배 · 양육 · 교제 · 선교로 하나님 나라를 세워 갑니다.</p>
+      <div class="hero__dots" id="heroDots" aria-label="메인 이미지"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="main-grid">
+      <article class="panel">
+        <div class="panel__head">
+          <h2 style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:800;margin:0;">금주의 성경</h2>
+          <a class="panel-more" href="/pages/board.html?board=bible-write" style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:700;">더보기</a>
+        </div>
+        <div class="bible-box">
+          <strong>창세기 11장 — 바벨</strong>
+          온 땅의 언어가 하나요 말이 하나였더라. 이에 그들이 동방으로 옮기다가 시날 평지를 만나 거기서 거류하며… 여호와께서 거기서 그들을 온 지면에 흩으셨더라.
+          <br /><br />
+          <em style="color:#6b7280;font-size:0.85rem;">※ 데모용 요약 본문입니다.</em>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__head">
+          <h2 style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:800;margin:0;">방송</h2>
+          <a class="panel-more" id="mediaMore" href="/pages/board.html?board=sermon" style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:700;">더보기</a>
+        </div>
+        <div class="panel__tabs" id="mediaTabs">
+          <button type="button" class="is-active" data-tab="sermon">설교방송</button>
+          <button type="button" data-tab="event">행사/집회</button>
+        </div>
+        <div class="panel__body" id="mediaList"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__head">
+          <h2 style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:800;margin:0;">커뮤니티</h2>
+          <a class="panel-more" id="commMore" href="/pages/board.html?board=news" style="color:#e8c547;-webkit-text-fill-color:#e8c547;font-weight:700;">더보기</a>
+        </div>
+        <div class="panel__tabs" id="commTabs">
+          <button type="button" class="is-active" data-tab="news">교회소식</button>
+          <button type="button" data-tab="share">나눔게시판</button>
+        </div>
+        <div class="panel__body" id="commList"></div>
+      </article>
+    </div>
+
+    <div class="quick">
+      <a href="/pages/nurture.html">
+        <div class="quick__icon">G5</div>
+        <strong>양육/훈련</strong>
+        <span>G5 양육시스템</span>
+      </a>
+      <a href="/pages/org.html">
+        <div class="quick__icon">기관</div>
+        <strong>기관소개</strong>
+        <span>조직 · 전도회 · 찬양</span>
+      </a>
+      <a href="/pages/edu.html">
+        <div class="quick__icon">교육</div>
+        <strong>교육</strong>
+        <span>유치 · 초등 · 청년</span>
+      </a>
+      <a href="/pages/intro-worship.html">
+        <div class="quick__icon">예배</div>
+        <strong>예배안내</strong>
+        <span>시간 · 장소 안내</span>
+      </a>
+    </div>
+
+    <div class="section-title">
+      <h2>교회갤러리</h2>
+      <a href="/pages/gallery.html?cat=church">더보기 →</a>
+    </div>
+    <div class="gallery-grid" id="churchGallery"></div>
+
+    <div class="section-title">
+      <h2>교육부서</h2>
+      <a href="/pages/gallery.html?cat=edu">더보기 →</a>
+    </div>
+    <div class="gallery-grid" id="eduGallery"></div>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/hero.js"></script>
+  <script src="/js/music.js"></script>
+  <script>
+    GraceSite.mountShell(null);
+
+    async function fillList(el, boardKey) {
+      try {
+        const data = await GraceSite.api(`/api/boards/${boardKey}/posts?page=0&size=5`);
+        if (!data.posts.length) {
+          el.innerHTML = '<div class="list-item"><span style="color:#6b7280;">등록된 글이 없습니다.</span></div>';
+          return;
+        }
+        el.innerHTML = data.posts.map(p => `
+          <div class="list-item" onclick="location.href='/pages/board.html?board=${boardKey}&id=${p.id}'">
+            <span>${p.title}</span>
+            <span class="date">${GraceSite.formatDate(p.createdAt).slice(5).replace('-', '/')}</span>
+          </div>
+        `).join('');
+      } catch (err) {
+        el.innerHTML = `<div class="list-item"><span style="color:#b91c1c;">${err.message}</span></div>`;
+      }
+    }
+
+    function bindTabs(tabRoot, listEl, moreLink, defaultKey) {
+      fillList(listEl, defaultKey);
+      if (moreLink) moreLink.href = `/pages/board.html?board=${defaultKey}`;
+      tabRoot.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabRoot.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const key = btn.dataset.tab;
+          fillList(listEl, key);
+          if (moreLink) moreLink.href = `/pages/board.html?board=${key}`;
+        });
+      });
+    }
+
+    async function fillGallery(el, boardKey, emptyLabel) {
+      try {
+        const data = await GraceSite.api(`/api/boards/${boardKey}/posts?page=0&size=4`);
+        if (!data.posts.length) {
+          el.innerHTML = `<p style="grid-column:1/-1;color:#6b7280;padding:12px 0;">${emptyLabel}</p>`;
+          return;
+        }
+        el.innerHTML = data.posts.map(p => {
+          const isVideo = p.thumbnailUrl && /\.(mp4|webm|mov)(\?|$)/i.test(p.thumbnailUrl);
+          const thumb = isVideo
+            ? `<div class="gallery-card__img">
+                 <video src="${p.thumbnailUrl}#t=0.1" muted playsinline preload="metadata"></video>
+                 <div class="gallery-card__play"><span>▶</span></div>
+               </div>`
+            : `<div class="gallery-card__img"${p.thumbnailUrl ? ` style="background:url('${p.thumbnailUrl}') center/cover no-repeat;"` : ''}>${p.thumbnailUrl ? '' : 'Photo'}</div>`;
+          return `
+          <a class="gallery-card" href="/pages/board.html?board=${boardKey}&id=${p.id}" style="color:inherit;">
+            ${thumb}
+            <p>${p.title}</p>
+          </a>`;
+        }).join('');
+      } catch (err) {
+        el.innerHTML = `<p style="grid-column:1/-1;color:#b91c1c;">${err.message}</p>`;
+      }
+    }
+
+    bindTabs(document.getElementById('mediaTabs'), document.getElementById('mediaList'), document.getElementById('mediaMore'), 'sermon');
+    bindTabs(document.getElementById('commTabs'), document.getElementById('commList'), document.getElementById('commMore'), 'news');
+    fillGallery(document.getElementById('churchGallery'), 'gallery-church', '등록된 교회갤러리 사진이 없습니다.');
+    fillGallery(document.getElementById('eduGallery'), 'gallery-edu', '등록된 교육부서 사진이 없습니다.');
+  </script>
+</body>
+</html>

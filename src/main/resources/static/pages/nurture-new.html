@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>새가족반 | 은혜교회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/style.css?v=pretendard1" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb">홈 > 양육/훈련 > 새가족반</div>
+      <h1>새가족반</h1>
+    </div>
+  </section>
+  <main class="wrap content-layout">
+    <div id="sideNav"></div>
+    <div class="content-card">
+      <h2>새가족반</h2>
+      <p class="lead">교회를 처음 방문하신 분들이 공동체에 자연스럽게 정착하도록 돕는 과정입니다.</p><p>본 페이지는 원본 사이트 메뉴 구성을 참고한 데모 콘텐츠입니다.</p>
+    </div>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/page-content.js"></script>
+  <script>
+    GraceSite.mountShell('nurture').then(() => {
+      document.getElementById('sideNav').innerHTML = GraceSite.renderSideNav('nurture', location.pathname);
+      GracePageContent.loadPageContent();
+    });
+  </script>
+</body>
+</html>

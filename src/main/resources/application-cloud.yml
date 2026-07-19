@@ -1,0 +1,23 @@
+# Render / Railway 등 클라우드용
+# 환경변수로 DB를 연결합니다.
+spring:
+  config:
+    activate:
+      on-profile: cloud
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.mariadb.jdbc.Driver
+  web:
+    resources:
+      static-locations: classpath:/static/
+      cache:
+        period: 3600
+
+server:
+  forward-headers-strategy: framework
+
+app:
+  upload:
+    dir: ${APP_UPLOAD_DIR:/tmp/uploads}

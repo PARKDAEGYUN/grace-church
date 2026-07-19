@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 100" fill="none" aria-hidden="true">
+  <g stroke="#1a3a5c" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+    <path d="M18 42 L44 14 L70 42"/>
+    <path d="M18 42 V90"/>
+    <path d="M70 42 V90"/>
+  </g>
+  <g stroke="#c9a227" stroke-width="3.6" stroke-linecap="square" fill="none">
+    <path d="M44 2 V20"/>
+    <path d="M34 9 H54"/>
+  </g>
+  <g fill="#1a3a5c" font-family="Arial Narrow, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="44" y="62" font-size="13" letter-spacing="0.18em">GRACE</text>
+    <text x="44" y="78" font-size="12" letter-spacing="0.12em">CHURCH</text>
+  </g>
+</svg>
