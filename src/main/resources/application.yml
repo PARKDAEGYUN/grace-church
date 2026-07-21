@@ -2,7 +2,7 @@ spring:
   application:
     name: grace-church
   profiles:
-    active: local
+    active: ${SPRING_PROFILES_ACTIVE:local}
   servlet:
     multipart:
       max-file-size: 100MB
@@ -16,10 +16,10 @@ spring:
         format_sql: true
   flyway:
     enabled: true
-    locations: classpath:db/migration
+    locations: classpath:db/migration/mysql
 
 server:
-  port: 8080
+  port: ${PORT:8080}
   address: 0.0.0.0
   servlet:
     session:
@@ -42,6 +42,8 @@ spring:
     username: grace
     password: grace
     driver-class-name: org.mariadb.jdbc.Driver
+  flyway:
+    locations: classpath:db/migration/mysql
   web:
     resources:
       # 로컬 bootRun 시 src 폴더를 직접 서빙 (재시작 없이 정적 파일 반영)
@@ -59,6 +61,8 @@ spring:
     username: grace
     password: grace
     driver-class-name: org.mariadb.jdbc.Driver
+  flyway:
+    locations: classpath:db/migration/mysql
   web:
     resources:
       static-locations: file:/app/static/,classpath:/static/

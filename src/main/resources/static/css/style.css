@@ -750,6 +750,80 @@ main.wrap {
   font-weight: 700;
 }
 
+/* Intro / church about pages */
+.intro-hero-img { width: 100%; border-radius: 10px; margin: 12px 0 20px; }
+.intro-info-list { margin: 16px 0; }
+.intro-info-list dt {
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 18px;
+  font-size: 1.05rem;
+}
+.intro-info-list dd { margin: 8px 0 0; line-height: 1.75; color: #334155; }
+.intro-em { color: #0f766e; font-weight: 600; }
+.intro-vision-box {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #f8f6f1;
+  border: 1px solid var(--line);
+}
+.intro-vision-box h3 { margin: 0 0 14px; color: var(--navy); }
+.intro-vision-box h4 { margin: 18px 0 8px; color: var(--navy); font-size: 0.98rem; }
+.intro-vision-box p, .intro-vision-box li { line-height: 1.75; color: #334155; }
+.intro-photo-grid, .facility-grid, .staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.intro-photo-grid figure, .facility-grid figure, .staff-grid figure { margin: 0; }
+.intro-photo-grid img, .facility-grid img, .staff-grid img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #eee;
+}
+.staff-grid img { aspect-ratio: 112/140; object-fit: cover; }
+.intro-photo-grid figcaption, .facility-grid figcaption, .staff-grid figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+.intro-pastor-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  margin: 16px 0 24px;
+}
+.intro-pastor-photo { width: 100%; border-radius: 10px; }
+.intro-quote { font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+.intro-quote span { color: var(--gold); }
+.intro-sign { margin-top: 20px; font-weight: 700; }
+.intro-pastor-profile {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 12px;
+}
+.intro-pastor-profile img { width: 100%; border-radius: 10px; }
+.intro-pastor-profile ul { margin: 0; padding-left: 18px; line-height: 1.9; }
+.section-title { margin: 24px 0 10px; color: var(--navy); font-size: 1.05rem; }
+.history-table td:first-child { width: 130px; white-space: nowrap; font-weight: 700; }
+.map-embed { margin: 12px 0 20px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.location-list { margin-top: 12px; }
+.location-list dt { font-weight: 800; color: var(--navy); margin-top: 14px; }
+.location-list dd { margin: 6px 0 0; line-height: 1.75; }
+
+@media (max-width: 768px) {
+  .intro-pastor-layout, .intro-pastor-profile { grid-template-columns: 1fr; }
+}
+
 /* Footer */
 .site-footer {
   background: var(--navy-dark);

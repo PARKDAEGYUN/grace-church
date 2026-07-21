@@ -1,14 +1,18 @@
-# Render / Railway 등 클라우드용
-# 환경변수로 DB를 연결합니다.
+# Render 클라우드용 (PostgreSQL)
+# Web Service Environment에 아래 중 하나를 설정하세요.
+#   JDBC_URL / JDBC_USER / JDBC_PASSWORD
+#   또는 SPRING_DATASOURCE_URL / SPRING_DATASOURCE_USERNAME / SPRING_DATASOURCE_PASSWORD
 spring:
   config:
     activate:
       on-profile: cloud
   datasource:
-    url: ${SPRING_DATASOURCE_URL}
-    username: ${SPRING_DATASOURCE_USERNAME}
-    password: ${SPRING_DATASOURCE_PASSWORD}
-    driver-class-name: org.mariadb.jdbc.Driver
+    url: ${JDBC_URL:${SPRING_DATASOURCE_URL}}
+    username: ${JDBC_USER:${SPRING_DATASOURCE_USERNAME}}
+    password: ${JDBC_PASSWORD:${SPRING_DATASOURCE_PASSWORD}}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    locations: classpath:db/migration/postgresql
   web:
     resources:
       static-locations: classpath:/static/
